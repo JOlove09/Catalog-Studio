@@ -1,6 +1,6 @@
 "use client";
 import { type Catalogue, type Product, money, categories, resolveCustomDesign, readableColour, hasCustomDesign, productLayoutFor } from "@/lib/model";
-import { Photo } from "./UI";
+import ProductPhotoViewer from "./ProductPhotoViewer";
 import { MessageCircle, PackageOpen, Star } from "lucide-react";
 import type { CSSProperties } from "react";
 
@@ -17,7 +17,7 @@ function ProductCard({
   return (
     <article className="catalog-product">
       <div className="catalog-image-wrap">
-        <Photo className="p-image" src={p.image} alt={p.name} />
+        <ProductPhotoViewer product={p} catalogue={d} />
         {p.featured && (
           <span className="featured-label">
             <Star size={12} fill="currentColor" /> Featured
